@@ -1,4 +1,13 @@
-## Guide on how to install MyJob on a development machine, with the Laravel Homestead virtual machine
+## Install MyJob on a development machine
+
+In this guide we:
+
+* Install the Laravel Homestead virtual machine
+* Configure Homestead to map the right local folders
+* Pull the code of MyJob2 and make it work!
+
+
+***
 
 
 Create folder where the general Homestead box (used for all laravel projects together) will be placed.
@@ -48,8 +57,9 @@ sites:
  - map: adminer
  to: /home/vagrant/Code/projects/adminer
 ```
+(we also installed adminer for light database management, but it's optional)
 
-(here we also installed adminer for light database management)
+Here myjob and adminer will be available in your favorite browser by typing `http://my.job` and `http://adminer`
 
 Edit your hosts to accepts my.job/ and adminer/
 ```
