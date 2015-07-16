@@ -1,0 +1,51 @@
+## Guide on how to install MyJob on a development machine, with the Laravel Homestead virtual machine
+
+
+Create folder where the general Homestead box (used for all laravel projects together) will be placed
+$ mkdir ~/AGEPoly/vagrant/
+
+Git clone Homestead to this folder 
+$ cd ~/AGEPoly/vagrant/
+$ git clone https://github.com/laravel/homestead.git Homestead
+
+Create folder where myjob2 will live
+$ mkdir ~/AGEPoly/projects
+
+Git clone myjob to the projects folder
+$ cd ~/AGEPoly/projects
+$ git clone git@github.com:zifeo/Myjob.git myjob2
+
+Download the homestead vagrant box
+$ vagrant box add laravel/homestead
+
+Create your yaml file to specify the Homestead box parameters
+$ cd ~/AGEPoly/vagrant/Homestead
+$ bash init.sh
+$ vi ~/.homestead/Homestead.yaml
+
+[SUDO ECHO for the whole yaml file?]
+
+Edit your hosts to accepts my.job/ and adminer/
+$ sudo echo “192.168.10.10 my.job” >> /etc/hosts
+$ sudo echo “192.168.10.10 adminer” >> /etc/hosts
+
+Start the Homestead box & log in
+$ vagrant up
+$ vagrant ssh
+
+Run composer to do *stuff*
+$ cd /home/vagrant/Code/projects/myjob2/
+$ composer install
+
+(if you didn't install composer globally, you can alternatively install composer locally in the project folder:
+$ curl -sS https://getcomposer.org/installer | php -- --install-dir=/home/vagrant/Code/projects/myjob2
+$ php composer.phar install
+)
+
+Create encryption key 
+$ random_key=`date +%s | sha256sum | base64 | head -c 32` 
+$ echo "<?php return array( 'encryption_key' => '$random_key' ); ?> " > /home/myjob/laravel/.env.local.php
+
+Create the structure & content of the database
+$ php artisan migrate
+$ php artisan migrate —seed
