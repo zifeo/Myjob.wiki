@@ -53,7 +53,7 @@ folders:
 
 sites:
  - map: my.job
- to: /home/vagrant/Code/projects/Myjob/public
+ to: /home/vagrant/Code/projects/myjob2/public
  - map: adminer
  to: /home/vagrant/Code/projects/adminer
 ```
