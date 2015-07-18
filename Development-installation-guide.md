@@ -42,7 +42,7 @@ Create your yaml file to specify the Homestead box parameters
 
 `bash init.sh`
 
-`vi ~/.homestead/Homestead.yaml`
+`vim ~/.homestead/Homestead.yaml`
 
 Edit the Homestead.yaml to map your local folders to the folders in the vagrant vm. You should get something like:
 
@@ -62,38 +62,38 @@ sites:
 Here myjob and adminer will be available in your favorite browser by typing `http://my.job` and `http://adminer`
 
 Edit your hosts to accepts my.job/ and adminer/
-```
+```bash
 sudo echo “192.168.10.10 my.job” >> /etc/hosts
 sudo echo “192.168.10.10 adminer” >> /etc/hosts
 ```
 
 Start the Homestead box & log in
-```
-$ vagrant up
-$ vagrant ssh
+```bash
+vagrant up
+vagrant ssh
 ```
 
 Run composer to do *stuff*
-```
+```bash
 cd /home/vagrant/Code/projects/myjob2/
 composer install
 ```
 
 (if you didn't install composer globally, you can alternatively install composer locally in the project folder:
-```
+```bash
 curl -sS https://getcomposer.org/installer | php -- --install-dir=/home/vagrant/Code/projects/myjob2
 php composer.phar install
 ```
 )
 
 Create random encryption key 
-```
+```bash
 random_key=`date +%s | sha256sum | base64 | head -c 32` 
 echo "<?php return array( 'encryption_key' => '$random_key' ); ?> " > /home/myjob/laravel/.env.local.php
 ```
 
 Create the structure & content of the database
-```
+```bash
 php artisan migrate
 php artisan migrate —seed
 ```
