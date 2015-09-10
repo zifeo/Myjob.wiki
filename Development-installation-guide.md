@@ -1,4 +1,4 @@
-## Install MyJob on a development machine
+## Install Myjob on a development machine
 
 In this guide we:
 
