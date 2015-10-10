@@ -67,6 +67,8 @@ sudo echo “192.168.10.10 my.job” >> /etc/hosts
 sudo echo “192.168.10.10 adminer” >> /etc/hosts
 ```
 
+replace `192.168.10.10` by your vm's local ip address, can be found / set up in the Homestead.yaml file
+
 Start the Homestead box & log in
 ```bash
 vagrant up
@@ -86,10 +88,9 @@ php composer.phar install
 ```
 )
 
-Create random encryption key 
+Create random encryption key
 ```bash
-random_key=`date +%s | sha256sum | base64 | head -c 32` 
-echo "<?php return array( 'encryption_key' => '$random_key' ); ?> " > /home/myjob/laravel/.env.local.php
+php artisan key:generate
 ```
 
 Create the structure & content of the database
