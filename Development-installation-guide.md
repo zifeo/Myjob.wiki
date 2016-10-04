@@ -32,9 +32,10 @@ Git clone myjob to the projects folder
 
 `git clone git@github.com:zifeo/Myjob.git myjob2`
 
-Download the homestead vagrant box
+Download and init the homestead vagrant box
 
 `vagrant box add laravel/homestead`
+`vagrant init laravel/homestead`
 
 Create your yaml file to specify the Homestead box parameters
 
