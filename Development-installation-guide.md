@@ -35,6 +35,7 @@ Git clone myjob to the projects folder
 Download and init the homestead vagrant box
 
 `vagrant box add laravel/homestead`
+
 `vagrant init laravel/homestead`
 
 Create your yaml file to specify the Homestead box parameters
